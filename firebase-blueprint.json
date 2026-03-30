@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Participant": {
+      "title": "Participant",
+      "description": "A person in the employability program.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["registered", "training", "ready_for_work", "placed"] },
+        "progress": { "type": "number", "description": "Percentage of training completed" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "status"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A training module.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["title"]
+    },
+    "Mentoring": {
+      "title": "Mentoring",
+      "description": "A mentoring session.",
+      "type": "object",
+      "properties": {
+        "participantId": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] }
+      },
+      "required": ["participantId", "mentorName", "date"]
+    },
+    "JobOpportunity": {
+      "title": "JobOpportunity",
+      "description": "A job vacancy from a partner company.",
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "position": { "type": "string" },
+        "description": { "type": "string" },
+        "salary": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["company", "position"]
+    },
+    "Interaction": {
+      "title": "Interaction",
+      "description": "A log of a chat interaction.",
+      "type": "object",
+      "properties": {
+        "participantId": { "type": "string" },
+        "agent": { "type": "string", "enum": ["ORQUESTADOR", "AGENTE_REGISTRO", "AGENTE_FORMADOR", "AGENTE_SEGUIMIENTO", "AGENTE_COLOCACION"] },
+        "message": { "type": "string" },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantId", "agent", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/participants/{participantId}": {
+      "schema": "Participant",
+      "description": "Collection of participants."
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Collection of available courses."
+    },
+    "/mentorings/{mentoringId}": {
+      "schema": "Mentoring",
+      "description": "Collection of mentoring sessions."
+    },
+    "/jobs/{jobId}": {
+      "schema": "JobOpportunity",
+      "description": "Collection of job vacancies."
+    },
+    "/interactions/{interactionId}": {
+      "schema": "Interaction",
+      "description": "Collection of chat interactions."
+    }
+  }
+}
